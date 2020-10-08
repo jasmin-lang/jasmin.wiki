@@ -26,7 +26,7 @@ Preservation of the Constant-Time security property
 
 Branched from master on 2020-02-13
 
-### sct-safety, checking-sct
+### checking-sct
 
 Checking for speculative safety and speculative constant-time
 
@@ -50,5 +50,4 @@ Use dpdgraph to find dead code and unused lemmas.
 ### glob_array
 ### glob_array2
 ### safety-array-lenient
-### safety-flowsensitive-preanalysis
-### safety-ppl-issue
+More recent safety cheker. To be eventually merged into master.
