@@ -50,4 +50,4 @@ Use dpdgraph to find dead code and unused lemmas.
 ### glob_array
 ### glob_array2
 ### safety-array-lenient
-More recent safety cheker. To be eventually merged into master.
+More recent safety checker. To be eventually merged into master.
