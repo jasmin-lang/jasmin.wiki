@@ -18,6 +18,10 @@ The big development of 2020
 
 Generic functions, branched from glob_array3
 
+### safety-array-lenient
+
+More recent safety checker. To be eventually merged into master.
+
 ## Side projects
 
 ### constant-time
@@ -49,5 +53,3 @@ Use dpdgraph to find dead code and unused lemmas.
 ### copy-op
 ### glob_array
 ### glob_array2
-### safety-array-lenient
-More recent safety checker. To be eventually merged into master.
