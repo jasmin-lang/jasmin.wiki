@@ -22,6 +22,12 @@ Generic functions, branched from glob_array3
 
 More recent safety checker. To be eventually merged into master.
 
+### copy-op
+
+Array copy is explicit and requires the array contents to be initialized.
+
+Branched from global_array3 in October 2020.
+
 ## Side projects
 
 ### constant-time
@@ -47,9 +53,3 @@ Check compatibility (of the master branch) with version 1.9 of math-comp.
 ### dpdgraph
 
 Use dpdgraph to find dead code and unused lemmas.
-
-## Other?
-
-### copy-op
-### glob_array
-### glob_array2
