@@ -64,5 +64,22 @@ In the following snippet, the first array access is rejected (“invalid scale�
     reg u128 x;
     …
     x = b[(int)i]; // rejected: invalid scale
-    i <<= 5;
+    i <<= 4;
     x = b.[(int)i];
+
+### Type punning
+
+Arrays that are in memory are in fact just a plain sequence of contiguous bytes, of some total byte size.
+During the lifetime of an array, this byte sequence might be seen in several ways:
+as an array of `u8`, or an array of `u16` (if the byte size is even), and so on.
+The type chosen at declaration time gives the default view:
+an expression `a[i]` means: “access to the *element* at position `i` in array `a`, according to its declared type”.
+
+But on every access, one may use a different view.
+For instance, the expression `a[u128 0]` represents an access to the first element of array `a` seen as an array of 128-bit values.
+
+The type written after the left bracket tells the type of the elements of the array for this access.
+It is also the type of the value being read or written through said access.
+
+This facility may be used with run-time indices (`a[u16 (int)i]`)
+and with explicit scaling (`a.[u128 (int)i]`).
