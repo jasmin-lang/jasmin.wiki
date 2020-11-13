@@ -13,8 +13,8 @@ Welcome to the jasmin wiki!
 ## Verification tools
 
   - [[Safety checker]]
-  - [[Constant-time verification]]
   - [[Extraction to EasyCrypt]]
+  - [[Constant-time verification]]
 
 ## Bibliography
 
@@ -26,5 +26,5 @@ Welcome to the jasmin wiki!
 
 ## Information for developers
 
- - [[How to add intrinsics|HowtoAddInstructions]]
+ - [[How to add intrinsics|Howto-Add-Instructions]]
  - [[Current branches in the git repository|Branches]]
