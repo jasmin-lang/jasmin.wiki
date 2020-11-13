@@ -13,3 +13,9 @@ Broadly speaking, safety entails:
   - memory accesses are valid, i.e., are properly aligned and target allocated memory;
   - arithmetic operations are applied to valid arguments.
 
+Jasmin functions are usually not *absolutely* safe: it may be possible to find initial states from which the execution is not properly defined. For instance, if a function accesses memory by dereferencing a pointer given as argument, said pointer must target allocated memory.
+
+Therefore, the safety checker outputs a *safety precondition*: a property of the initial state
+(initial memory and arguments) that, when satisfied, ensures that the execution is safe.
+
+
