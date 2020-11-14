@@ -10,3 +10,5 @@ The command to extract EasyCrypt programs is the following:
 ## Example 
 
 # Extraction for checking cryptographic constant time.
+  It is possible to extract a EasyCrypt model allowing that a Jasmin program satisfies the cryptographic constant time property.
+  See 
