@@ -8,6 +8,7 @@ Welcome to the jasmin wiki!
 
 ## The Jasmin Language
 
+  - [[Structure of a Jasmin program]]
   - [[Arrays]]
 
 ## Verification tools
