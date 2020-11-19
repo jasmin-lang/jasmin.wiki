@@ -16,6 +16,7 @@ Welcome to the jasmin wiki!
   - [[Safety checker]]
   - [[Extraction to EasyCrypt]]
   - [[Constant-time verification]]
+  - [[Reference interpreter]] (a.k.a. executable formal semantics)
 
 ## Bibliography
 
