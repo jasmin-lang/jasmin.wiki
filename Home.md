@@ -5,6 +5,7 @@ Welcome to the jasmin wiki!
 ## Getting Started
 
   - [[Installation instructions]]
+  - [[Compilation to assembly]]
   - [[Get support]]
 
 ## The Jasmin Language
