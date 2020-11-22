@@ -32,3 +32,4 @@ Welcome to the jasmin wiki!
 
  - [[How to add intrinsics|Howto-Add-Instructions]]
  - [[Current branches in the git repository|Branches]]
+ - [[Continuous Integration|CI-on-gitlab]]
