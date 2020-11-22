@@ -29,9 +29,9 @@ Change to the `compiler` directory and run `make CIL`
 
 ## From OCaml sources
 
-Get the full OCaml source code, either as a result of the extraction process described above, or from the [jasmin-compiler](https://gitlab.com/vbgl/jasmin-compiler/) repository,
+Get the full OCaml source code, either as a result of the extraction process described above, or from the [jasmin-compiler](https://gitlab.com/jasmin-lang/jasmin-compiler/) repository,
 for instance the current version of the `master` branch:
-[jasmin-compiler.tar.gz](https://gitlab.com/vbgl/jasmin-compiler/-/archive/gitlab-ci/jasmin-compiler-gitlab-ci.tar.gz)
+[jasmin-compiler.tar.gz](https://gitlab.com/jasmin-lang/jasmin-compiler/-/archive/master/jasmin-compiler-master.tar.gz)
 
 ### Dependencies of the OCaml program
 
