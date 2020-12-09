@@ -4,11 +4,15 @@
 
 ### master
 
+[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/master/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/master)
+
 This is Jasmin, with all theorems proved
 
 ## Current development
 
 ### glob_array3
+
+[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/glob_array3/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/glob_array3)
 
 Global variables may be arrays; functions; sub-arrays; more precise semantics of low-level languages
 
