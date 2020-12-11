@@ -18,4 +18,20 @@ For this we need to add a -CT argument to the command line.
 
           jasminc -CT -ec funname -oec ecFileName jasminFileName
 
-For more explanation on how to verify that a program is constant time, see [Constant time verification](https://github.com/jasmin-lang/jasmin/wiki/Constant-time-verification) page.
+For more explanation on how to verify that a program is constant time, see the [[Constant-time verification]] page.
+
+# Configure EasyCrypt to verify Jasmin programs
+
+EasyCrypt models of Jasmin programs may refer to some `JModel` or `JWord` modules.
+These are part of the Jasmin library for EasyCrypt (to be found in the source code of Jasmin).
+
+To instruct `easycrypt` how to find these modules,
+either use the `-I Jasmin:/path/to/jasmin/easycrypt/` command-line arguments
+(with the correct path of the directory containing the modules)
+write a configuration file for EasyCrypt (usually in `~/.config/easycrypt/easycrypt.conf`) with the following contents
+(with the correct path depending on your local installation of Jasmin):
+
+~~~
+[general]
+idirs=Jasmin:~/.nix-profile/lib/jasmin/easycrypt/
+~~~
