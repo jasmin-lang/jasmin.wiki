@@ -20,6 +20,8 @@ The big development of 2020
 
 ### arm
 
+[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/arm/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/arm)
+
 Make the languages and the compiler “generic” w.r.t. the target micro-architecture.
 Add support for 64-bit ARM architectures.
 
