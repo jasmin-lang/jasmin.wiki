@@ -18,6 +18,13 @@ Global variables may be arrays; functions; sub-arrays; more precise semantics of
 
 The big development of 2020
 
+### arm
+
+Make the languages and the compiler “generic” w.r.t. the target micro-architecture.
+Add support for 64-bit ARM architectures.
+
+Branched from global_array3 in February 2021.
+
 ### generic
 
 Generic functions, branched from glob_array3
