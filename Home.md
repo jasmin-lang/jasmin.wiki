@@ -8,6 +8,7 @@ Welcome to the jasmin wiki!
   - [[Installation instructions]]
   - [[Compilation to assembly]]
   - [[Get support]]
+  - [[Pretty printing]] (export to LaTeX)
 
 ## The Jasmin Language
 
