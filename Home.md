@@ -14,6 +14,7 @@ Welcome to the jasmin wiki!
 
   - [[Structure of a Jasmin program]]
   - [[Arrays]]
+  - [[Memory Layout]]
 
 ## Verification tools
 
