@@ -59,9 +59,9 @@ Cost analysis of low-level Jasmin programs using precise models of the micro-arc
 
 ## Utility branches
 
-### mathcomp-1.9
+### mathcomp-1.12
 
-Check compatibility (of the master branch) with version 1.11 of math-comp and version 8.12 of Coq.
+Check compatibility (of the master branch) with version 1.12 of math-comp (needs version 8.14 of Coq).
 
 ### dpdgraph
 
