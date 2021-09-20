@@ -31,10 +31,6 @@ Branched from global_array3 in February 2021.
 
 Generic functions, branched from glob_array3
 
-### safety-array-lenient
-
-More recent safety checker. To be eventually merged into master.
-
 ### copy-op
 
 Array copy is explicit and requires the array contents to be initialized.
