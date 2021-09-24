@@ -26,4 +26,4 @@ See also: [[Extraction to EasyCrypt]]
 
     jasminc -CT -ec f -oec model.ec source.jazz
 
-See also: [[Extraction to EasyCrypt#extraction-for-checking-cryptographic-constant-time]]
+See also: [[Extraction for checking cryptographic constant time|Extraction to EasyCrypt#extraction-for-checking-cryptographic-constant-time]]
