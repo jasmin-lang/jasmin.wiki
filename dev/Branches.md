@@ -31,15 +31,15 @@ Branched from global_array3 in February 2021.
 
 Generic functions, branched from glob_array3
 
-### copy-op
+### array-copy
 
 Array copy is explicit and requires the array contents to be initialized.
 
-Branched from global_array3 in October 2020.
+Branched from global_array3 in November 2021.
 
 ## Side projects
 
-### constant-time
+### constant-time, constant-time-op
 
 Preservation of the Constant-Time security property
 
