@@ -14,8 +14,8 @@ for instance the current version of the `master` branch:
 
 The exact set of dependencies can be found in the `default.nix` file at the root of the git repository.
 
-  - [Coq](https://coq.inria.fr/) at version 8.12
-  - The [Mathematical Components](https://math-comp.github.io/) library, at version 1.11 (only the following sub-libraries are required: ssreflect, fingroup, algebra)
+  - [Coq](https://coq.inria.fr/) at version 8.14
+  - The [Mathematical Components](https://math-comp.github.io/) library, at version 1.12 (only the following sub-libraries are required: ssreflect, fingroup, algebra)
   - The [coqword](https://github.com/jasmin-lang/coqword) library
 
 ### Coq compilation
@@ -37,7 +37,7 @@ for instance the current version of the `master` branch:
 
 The precise set of dependencies can be found in the `default.nix` file.
 
- - [OCaml](https://ocaml.org) at version 4.10, with the following tools and libraries: menhir, ocamlbuild, findlib (aka ocamlfind), apron, batteries, zarith, yojson.
+ - [OCaml](https://ocaml.org) at version 4.12, with the following tools and libraries: menhir, ocamlbuild, findlib (aka ocamlfind), apron, batteries, zarith, yojson.
  - [MPFR](https://www.mpfr.org/)
  - [PPL](https://www.bugseng.com/ppl)
 
