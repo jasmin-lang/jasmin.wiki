@@ -15,7 +15,7 @@ Here are the different compilation passes performed by the Jasmin compiler.
  - [[Remove global]] turn `global` local variables into proper global values
  - [[Make ref arguments]] inserts `ptr` intermediate variables for function arguments and returned values
  - [[Instruction selection]] aka lowering
- - [[Propagate inline]] ??
+ - [[Propagate inline]] propagation of expressions made of flags
  - [[Stack allocation]]
  - [[Remove unused returned values]] changes the signature of functions to return less values
  - [[Register allocation]] solves NP-hard problems in polynomial time, might fail unexpectedly
