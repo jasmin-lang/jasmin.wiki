@@ -2,21 +2,19 @@
 
 ## Major branches
 
-### master
+### main
 
-[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/master/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/master)
+[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/main/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/main)
 
 This is Jasmin, with all theorems proved
 
 ## Current development
 
-### glob_array3
+### get_random
 
-[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/glob_array3/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/glob_array3)
+[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/get_random/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/get_random)
 
-Global variables may be arrays; functions; sub-arrays; more precise semantics of low-level languages
-
-The big development of 2020
+Provides a `#randombytes` primitive.
 
 ### arm
 
@@ -37,7 +35,7 @@ Generic functions, branched from glob_array3
 
 Preservation of the Constant-Time security property
 
-Branched from master on 2020-02-13
+Branched from master on 2020-02-13, following release-21
 
 ### checking-sct
 
@@ -51,7 +49,7 @@ Cost analysis of low-level Jasmin programs using precise models of the micro-arc
 
 ### mathcomp-1.13
 
-Check compatibility (of the master branch) with version 1.13 of math-comp.
+Check compatibility (of the main branch) with version 1.13 of math-comp.
 
 ### dpdgraph
 
