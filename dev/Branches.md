@@ -10,9 +10,9 @@ This is Jasmin, with all theorems proved
 
 ## Current development
 
-### get_random
+### get-random
 
-[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/get_random/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/get_random)
+[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/get-random/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/get-random)
 
 Provides a `#randombytes` primitive.
 
