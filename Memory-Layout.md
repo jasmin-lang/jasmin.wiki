@@ -1,5 +1,3 @@
-*Warning: this description applies to the `glob_array3` branch.*
-
 At the source level, Jasmin programs only use “external” memory that is managed by the calling program.
 At the end of the compilation, the memory addressing space is shared between this external memory, global (immutable) variables, and local (stack) variables.
 
