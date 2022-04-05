@@ -7,8 +7,8 @@ If you are not interested in using the Coq formalization, you may skip the first
 ## From the Coq development
 
 Get the source code from the git repository hosted on <https://github.com/jasmin-lang/jasmin/>,
-for instance the current version of the `master` branch:
-[jasmin-master.tar.gz](https://github.com/jasmin-lang/jasmin/archive/master.tar.gz).
+for instance the current version of the `main` branch:
+[jasmin-main.tar.gz](https://github.com/jasmin-lang/jasmin/archive/main.tar.gz).
 
 ### Dependencies of the Coq development
 
@@ -16,7 +16,7 @@ The exact set of dependencies can be found in the `default.nix` file at the root
 
   - [Coq](https://coq.inria.fr/) at version 8.14
   - The [Mathematical Components](https://math-comp.github.io/) library, at version 1.12 (only the following sub-libraries are required: ssreflect, fingroup, algebra)
-  - The [coqword](https://github.com/jasmin-lang/coqword) library
+  - The [mathcomp-word](https://github.com/jasmin-lang/coqword) library
 
 ### Coq compilation
 
@@ -30,8 +30,8 @@ Change to the `compiler` directory and run `make CIL`
 ## From OCaml sources
 
 Get the full OCaml source code, either as a result of the extraction process described above, or from the [jasmin-compiler](https://gitlab.com/jasmin-lang/jasmin-compiler/) repository,
-for instance the current version of the `master` branch:
-[jasmin-compiler.tar.gz](https://gitlab.com/jasmin-lang/jasmin-compiler/-/archive/master/jasmin-compiler-master.tar.gz)
+for instance the current version of the `main` branch:
+[jasmin-compiler.tar.gz](https://gitlab.com/jasmin-lang/jasmin-compiler/-/archive/main/jasmin-compiler-main.tar.gz)
 
 ### Dependencies of the OCaml program
 
