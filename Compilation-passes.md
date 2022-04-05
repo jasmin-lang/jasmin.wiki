@@ -1,7 +1,5 @@
 Here are the different compilation passes performed by the Jasmin compiler.
 
-*Caveat: this documents the `glob_array3` branch.*
-
  - [[Array-copy]] expands `#copy` operations into explicit `for` loops
  - [[Array-init]] inserts array-init instructions at the beginning of functions
  - [[Function inlining]] inlines calls to `inline` functions and some other
