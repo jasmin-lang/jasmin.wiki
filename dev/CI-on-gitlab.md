@@ -5,6 +5,19 @@ main repository hosted on <https://github.com>. Its purpose is to enable the
 continuous integration pipeline described in the `.gitlab-ci.yml` configuration
 file.
 
+## CI Targets
+
+| Target name        | Body          | Goal  |
+| ------------------ | ------------- | ----- |
+| coq | compiles all the Coq files, calls the extraction and puts the resulting `.ml{,i}` files in subdirectory `CIL/` in `compiler/`      | checks that all the `.v` files compile and that extraction works |
+| ocaml     | compiles the Jasmin compiler based on what was done by target `coq`      | checks that we can indeed produce the executable `jasminc` |
+| check | calls the compiler produced by `ocaml` on the tests contained in directories `tests/` and `examples/`     | checks that we have no regression in Jasmin from the user point of view |
+| cryptolib | calls the compiler produced by `ocaml` on the programs implemented in cryptolib | same purpose as `check`, but on larger and real programs |
+| eclib | calls EasyCrypt on the files in sub-directory `eclib/` | checks that we write valid EasyCrypt code in the files in `eclib/` |
+| opam | installs the dependencies of Jasmin using opam, compiles Jasmin in this environment and produces an artefact | checks that the opam file is correct |
+| tarball | creates a tarball using `make dist` and pushes it as an artefact | produces a nice tarball to distribute, and checks that the distribution script works |
+| push-compiler-code | pushes the OCaml code produced by `tarball` to another repository | this allows to have a repo with OCaml-only code, no Coq, that can be helpful both to give as pointer to the users and to debug some bugs |
+
 ## Dependency cache on cachix.org
 
 Some of the build dependencies are distributed as source code.  Some pre-built
