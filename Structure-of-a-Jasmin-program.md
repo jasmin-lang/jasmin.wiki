@@ -51,3 +51,7 @@ A function definition may be prefixed with either the `inline` keyword or the `e
 to denote, respectively, that the function will be removed by the compiler or that it will be present in
 the final assembly code and respect the target calling conventions.
 
+Functions that are not marked with `inline` or `export` are local functions:
+they will be preserved by the compiler but are not visible from the outside
+(i.e, they cannot be called from non-Jasmin code). This feature has been
+introduced in version 2022.04.0.
