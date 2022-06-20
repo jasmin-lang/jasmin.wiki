@@ -4,6 +4,30 @@ A Jasmin program is a collection of:
   - global variables;
   - functions.
 
+## Require
+
+Since version 2022.04.0, a program may be split into several files using a
+`require` clause. Its simplest form is as follows
+
+    require "path/file.jinc"
+
+Relative paths are resolved relative to the current file.
+
+The required file is treated (mostly) as if its contents were put in place of the `require` clause.
+
+Files can also be searched in named locations, for instance:
+
+    from AES require "aes.jinc"
+
+This clause requires the file `aes.jinc` that is located in a path named `AES`.
+There are two ways to give names to paths in the file-system:
+
+  - either on the command-line using the argument `-I AES:actual/path/`;
+  - or using the `JASMINPATH` environment variable, as in `export JASMINPATH=AES=actual/path/`.
+
+If several paths must be named, the `-I` argument can be used multiple times, and in the environment variable value,
+several `ID=path` pairs can be separated by a colon (`:`).
+
 ## Parameters
 
 A parameter is a named value. The name can be used within types (e.g., as the size of an array):
