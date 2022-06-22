@@ -10,12 +10,6 @@ This is Jasmin, with all theorems proved
 
 ## Current development
 
-### get-random
-
-[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/get-random/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/get-random)
-
-Provides a `#randombytes` primitive.
-
 ### arm
 
 [![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/arm/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/arm)
