@@ -13,3 +13,18 @@ Which function? With the command-line flag `-debug` on, the compiler will output
 
 There are two possible kinds of fix to this kind of issue: either spill some registers to ensure there is at least one register that is free at *all* call sites; or change the calling-convention of the function so that return address is passed on the stack
 (this can be achieved through the `#returnaddress=stack` annotation before the function declaration).
+
+## How do I set a register to zero?
+
+For setting variables to zero, Jasmin has the special `#set0()` intrinsic.
+For example:
+
+```jazz
+reg u64 i;
+
+i = #set0();
+while (i < 256) {
+    // ...
+    i += 1;
+}
+```
