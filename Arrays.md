@@ -1,6 +1,6 @@
 # Arrays in Jasmin programs
 
-*Caveat: this describes the current situation at the time of writing (2020-11-07) in branch `global_array3`*
+*Caveat: this description applies to Jasmin versions 2022.04.0 and more recent*
 
 ## Declaration
 
