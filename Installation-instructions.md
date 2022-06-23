@@ -1,3 +1,7 @@
+TL;DR: Run `nix-env -iA nixpkgs.jasmin-compiler` ([more info about the nix package manager](https://nixos.org/)).
+
+***
+
 The Jasmin compiler is written in [Coq](https://coq.inria.fr) and [OCaml](https://ocaml.org/).
 It is built in two steps: OCaml code is first extracted from the Coq code
 then compiled together with the hand-written OCaml code.
