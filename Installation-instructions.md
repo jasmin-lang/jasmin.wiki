@@ -1,4 +1,4 @@
-TL;DR: Run `nix-env -iA nixpkgs.jasmin-compiler` ([more info about the nix package manager](https://nixos.org/)).
+TL;DR: Run `nix-env -iA nixpkgs.jasmin-compiler` ([more info about the nix package manager](https://nixos.org/)), or run `opam install jasmin` ([more info about the opam package manager](https://opam.ocaml.org/)).
 
 ***
 
