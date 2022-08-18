@@ -20,7 +20,7 @@ The exact set of dependencies can be found in the `default.nix` file at the root
 
   - [Coq](https://coq.inria.fr/) at version 8.14
   - The [Mathematical Components](https://math-comp.github.io/) library, at version 1.12 (only the following sub-libraries are required: ssreflect, fingroup, algebra)
-  - The [mathcomp-word](https://github.com/jasmin-lang/coqword) library
+  - The [mathcomp-word](https://github.com/jasmin-lang/coqword) library, at version 2.0 (to appear)
 
 ### Coq compilation
 
