@@ -41,7 +41,7 @@ for instance the current version of the `main` branch:
 
 The precise set of dependencies can be found in the `default.nix` file.
 
- - [OCaml](https://ocaml.org) at version 4.13, with the following tools and libraries: menhir, menhirLib, ocamlbuild, findlib (aka ocamlfind), apron, camlidl, batteries, zarith, yojson.
+ - [OCaml](https://ocaml.org) at version 4.12, with the following tools and libraries: menhir, menhirLib, ocamlbuild, findlib (aka ocamlfind), apron, camlidl, batteries, zarith, yojson.
  - [MPFR](https://www.mpfr.org/)
  - [PPL](https://www.bugseng.com/ppl)
 
