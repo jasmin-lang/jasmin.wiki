@@ -10,15 +10,6 @@ This is Jasmin, with all theorems proved
 
 ## Current development
 
-### arm
-
-[![pipeline status](https://gitlab.com/jasmin-lang/jasmin/badges/arm/pipeline.svg)](https://gitlab.com/jasmin-lang/jasmin/-/commits/arm)
-
-Make the languages and the compiler “generic” w.r.t. the target micro-architecture.
-Add support for 64-bit ARM architectures.
-
-Branched from global_array3 in February 2021.
-
 ### generic
 
 Generic functions, branched from glob_array3
@@ -40,10 +31,6 @@ Checking for speculative safety and speculative constant-time
 Cost analysis of low-level Jasmin programs using precise models of the micro-architecture
 
 ## Utility branches
-
-### mathcomp-1.13
-
-Check compatibility (of the main branch) with version 1.13 of math-comp.
 
 ### dpdgraph
 
