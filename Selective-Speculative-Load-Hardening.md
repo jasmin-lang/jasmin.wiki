@@ -16,12 +16,13 @@ that branch. When the branch condition is resolved, CPU will compare
 with its speculation. If the speculation is correct, it will commit
 the pre-computation results. Else, it will discard. Though these
 speculation does not violate the program semantics, it modifies the
-micro-architectural state and the attacker can observer these
-information leak and obtain secret information.
+micro-architectural state. The attacker can train and influence the
+branch predictor and observe these information leak and obtain secret
+information.
 
-Spectre v1 vulnerable code example:
+Spectre v1 vulnerable *pseudocode* example:
 ```
-if (idx < arrLen) {
+if (idx < arrlen) {
     // can enter true branch speculatively
     // even when idx >= arrlen
     idx2 = arr[idx];        // speculative out of bound access
@@ -33,7 +34,7 @@ if (idx < arrLen) {
 mitigates the Spectre v1 attack by masking the loads(like 0xFFFFFF)
 when the CPU is misspeculating with the help of branchless code check.
 
-SLH protection for the above code example:
+SLH protection for the above *pseudocode* example:
 ```
 zeros = 0x00000000;
 mask = 0xFFFFFFFF;
@@ -41,7 +42,7 @@ predicate = zeros;
 
 if (idx < arrLen) {
     // assuming that ternary operator will lower to
-    // branchless CMOV instruction
+    // branchless CMOVxx instruction
     predicate = (idx < arrLen) ? predicate : mask;
     idx2 = arr[idx];
     idx2 = idx2 | predicate;    // mask if misspeculating
@@ -59,11 +60,84 @@ A program is said to be a Constant-Time program if it follows below rules.
 ### Selective Speculative Load Hardening (in Jasmin)
 ---
 
-### Jasmin primitives to perform SLH
-TODO
+### Misspeculation flag(MSF) states
+Misspeculation flag can be in the following three states.
+1. `Unknown`: At this state at the given program point, we have no idea
+   about speculation status.
+2. `Exact`: At this state at the given program point, we know if we are
+   misspeculating or not.
+3. `Conditioned on b`: At this state at the given program
+   point, we have entered a branch where the condtion is bool `b`.
+   With the help of `b` we can update our state to `Exact`. If the MSF
+   state is not updated correctly before exiting the branch, we will
+   transition into `Unknown` state.
 
+### Jasmin primitives to perform SLH
+Jasmin provides three main primitives to implement SLH and an extra
+primitive to optimize code by moving misspeculation flag.
+
+1. Initializing misspeculation flag:
+
+    `init_msf` calls the memory barrier to stop the exisitng (if any)
+    speculation to resolve all the loads at this program execution
+    point and initializes the misspeculation flag. MSF will move to "Exact" state.
+    ```
+    #msf reg u64 msf;
+    msf = #init_msf();  // Lowered to "lfence; msf = 0"
+                        // at this point msf is in Exact state
+    ```
+2. Updating the misspeculation flag:
+
+    `update_msf` is used to update the misspeculation flag using the branch condition and branchless CMOVxx instruction. This will move the msf from "Conditioned on b" to "Exact" state.
+
+    ```
+    reg bool b;
+    #msf reg u64 msf;
+    b = i < 10;
+
+    msf = #init_msf();      // msf in "Exact" state
+    if (b) {
+                            // msf in "Conditioned on b" state
+        msf = #update_msf(b, msf);  // "msf = b ? msf : -1;"
+                            // msf in "Exact" state
+    } else {
+                            // msf in "Conditioned on !b" state
+        msf = #update_msf(!b, msf); // "msf = !b ? msf : -1;"
+                            // msf in "Exact" state
+    }
+    // msf will be in "Exact" state if and only if
+    // in both branches, corresponding msf's state were "Exact"
+    // else, it will move to "Unknown state
+    ```
+3. Protecting a variable:
+
+    `protect` primitive is used to mask the value using boolean OR if
+    it is misspeculating. If not misspeculating, the msf will be 0.
+    else, it will be -1. There are other variants like `protect_8`,
+    `protect_16`, `protect_32` etc.. to protect different sizes of
+    register variable.
+    ```
+    x = #protect(x, msf);       // Lowered to "x = x | msf;"
+    ```
+4. Moving misspeculation flag:
+
+    `mov_msf` is used to move a msf from one register variable to
+    another register variable. It is often used when there is a
+    register pressure and we move it to MMX register variable.
+    [TODO: check this properly]
+    ```
+    #msf regx u64 msfx;
+    ....
+    msfx = #mov_msf(msf);
+    ```
 ### Annotations supported to perform selective SLH
-TODO
+- `#public`
+- `#transient`
+- `#secret`
+- `#declassify`
+- `#msf`
+- `#inline`
+- `#nomod`
 
 ### Examples
 TODO
