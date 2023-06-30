@@ -60,6 +60,19 @@ A program is said to be a Constant-Time program if it follows below rules.
 ### Selective Speculative Load Hardening (in Jasmin)
 ---
 
+### SLH v/s Selective SLH (in Spectre v1 threat model)
+
+SLH tries to protect all the loads in a given program. This is typical
+in an environment when the compiler doesn't know the security level of
+a variable. However, cryptographic primitives are written in a
+constant-time paradigm and the security levels of the variables are
+known. Here, the secrets can only leak speculatively through loading a
+public variable. So, we just need to protect public loads only. Hence the term Selective SLH.
+
+With two-level security annotation and a robust typing rules, Jasmin
+can efficiently protect a program using Selective Speculative Load
+Hardening against Spectre v1 attacks.
+
 ### Misspeculation flag(MSF) states
 Misspeculation flag can be in the following three states.
 1. `Unknown`: At this state at the given program point, we have no idea
@@ -95,19 +108,19 @@ primitive to optimize code by moving misspeculation flag.
     #msf reg u64 msf;
     b = i < 10;
 
-    msf = #init_msf();      // msf in "Exact" state
+    msf = #init_msf();                  // msf in "Exact" state
     if (b) {
-                            // msf in "Conditioned on b" state
-        msf = #update_msf(b, msf);  // "msf = b ? msf : -1;"
-                            // msf in "Exact" state
+                                        // msf in "Conditioned on b" state
+        msf = #update_msf(b, msf);      // "msf = b ? msf : -1;"
+                                        // msf in "Exact" state
     } else {
-                            // msf in "Conditioned on !b" state
-        msf = #update_msf(!b, msf); // "msf = !b ? msf : -1;"
-                            // msf in "Exact" state
+                                        // msf in "Conditioned on !b" state
+        msf = #update_msf(!b, msf);     // "msf = !b ? msf : -1;"
+                                        // msf in "Exact" state
     }
     // msf will be in "Exact" state if and only if
     // in both branches, corresponding msf's state were "Exact"
-    // else, it will move to "Unknown state
+    // else, it will move to "Unknown" state
     ```
 3. Protecting a variable:
 
@@ -131,23 +144,24 @@ primitive to optimize code by moving misspeculation flag.
     msfx = #mov_msf(msf);
     ```
 ### Annotations supported to perform selective SLH
-- `#public`
-- `#transient`
-- `#secret`
-- `#declassify`
-- `#msf`
-- `#inline`
-- `#nomod`
+- `#public` tells the Compiler that this is a public variable.
+- `#transient` tells the Compiler that this is a transient variable.
+  i.e it is a public variable in normal execution and might contain
+  secret speculatively.
+- `#secret` tells the Compiler that this is a secret variable.
+- `#declassify` tells the compiler that this variable needs to be
+  declassified from secret. Compiler changes the type of this variable
+  to transient. It can only be made public after `protect`ing it.
+- `#msf` tells the Compiler that this is a MSF variable.
+- `#inline` tells the Compiler that this expression/block will be
+  inlined. Often used in a case when the if's branch condition will be
+  resolved statically at compile time and will not be subject to branch
+  speculation.
+- `#nomodmsf` tells the compiler that this corresponding function will
+  not modify the MSF state.
 
 ### Examples
 TODO
 
 ### Additional examples and test cases
 TODO: point to sslh tests in the source code
-
-### Common errors
-TODO:
-
-### FAQ???
----
-TODO:
