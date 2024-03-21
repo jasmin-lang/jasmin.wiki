@@ -14,6 +14,25 @@ Which function? With the command-line flag `-debug` on, the compiler will output
 There are two possible kinds of fix to this kind of issue: either spill some registers to ensure there is at least one register that is free at *all* call sites; or change the calling-convention of the function so that return address is passed on the stack
 (this can be achieved through the `#returnaddress=stack` annotation before the function declaration).
 
+### Stack allocation
+
+> no region associated to variable p
+
+Here is a minimal program triggering this error:
+
+~~~
+export fn dangling_reference() -> reg u32 {
+  reg ptr u32[1] p;
+  p[0] = 0;
+  reg u32 r;
+  r = p[0];
+  return r;
+}
+~~~
+
+The problem comes from the fact that there is no memory allocated to the array: variable `p` is tagged as `ptr` so that after compilation the register that corresponds to `p` only contains a reference (aka a pointer) to the array. One way to solve this issue is to link `p` to an other array for which there is some allocated memory, for instance with: `stack u32[2] s; p = s[1:1];`.
+
+
 ### Linearization
 
 > assignment remains
