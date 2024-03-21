@@ -9,7 +9,7 @@ A declaration of (local) array variables has the following shape:
 
     stack u64[5] a b c;
 
- -  storage class (`reg` or `stack`);
+ -  storage class (`reg`, `stack`, `reg ptr` or `stack ptr`);
  -  type of the elements;
  -  number of elements, between square brackets;
  -  variable names.
@@ -83,3 +83,25 @@ It is also the type of the value being read or written through said access.
 
 This facility may be used with run-time indices (`a[u16 (int)i]`)
 and with explicit scaling (`a.[u128 (int)i]`).
+
+## Intuition about `reg ptr` and `stack ptr`
+
+A `reg ptr` is morally a pointer, and it will be compiled into one. In C, if you declare a pointer (e.g. `int* p;`) and you write to it (e.g. `*p = 4;`) without initializing it, you don't know where you write and you will probably get a runtime error. Likewise, in Jasmin, if you define a `reg ptr` (e.g. `reg ptr u64[2] r;`) and write to it (e.g. `r[i] = 4`) without initializing it (e.g. with `r = t`, where `t` can be a `stack` array, another `reg ptr` or a `stack ptr`), this does not make sense and the compiler will refuse to compile.
+
+There are two cases where `reg ptr` play an important role.
+- Accessing a global array: accessing a cell of a global array is not always possible directly. An intermediate `reg ptr` may be needed. Instead of writing `g[i]`, you have to introduce `reg ptr u64[N] r; r = g;` (with the appropriate `N`) and use `r[i]` instead.
+- Argument passing: strictly speaking, it is not possible to pass a stack array to a function. What is possible is to pass the address of the array, and this is precisely the role of a `reg ptr`. Instead of calling `f(s)`, you may introduce `reg ptr u64[N] r; r = s;` (with the appropriate `N`) and use `f(r)` instead. You *may*, you do not have to, because there is actually a pass in the compiler that will automatically do this transformation for you, so you can stick to the simple `f(s)` in most scenarios (this pass will introduce a `reg ptr` per call; if this is not what you want, you have to introduce the `reg ptr` manually).
+
+A `stack ptr` is useful only to spill a `reg ptr`, i.e. temporarily store the pointer in the stack. All you can do with a `stack ptr` is copy a `reg ptr` into it or copy it into a `reg ptr`. For instance
+
+```
+stack u64[2] s;
+reg ptr u64[2] r;
+stack ptr u64[2] sp;
+
+r = s;    // r is compiled into a register holding the address of s
+sp = r;   // the address is copied in the stack, the register can be used for other purposes
+...       // other code not using r
+r = sp;   // the address is put back into a register
+...       // r can be used again
+```
