@@ -16,4 +16,4 @@
   - [ ] Publish into software repositories
       - opam
       - nixpkgs
-
+  - [ ] Update CHANGELOG in main to synchronize with the one from the release
