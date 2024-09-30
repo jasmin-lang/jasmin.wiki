@@ -1,5 +1,6 @@
-\ProvidesPackage{jasmin}[2021/11/09 Typeset Jasmin programs]
+\ProvidesPackage{jasmin}[2024/09/30 Typeset Jasmin programs]
 % CHANGES
+% 2024/09/30: add jasminannotation and jasminprimitive commands
 % 2021/11/09: automatic line numbering
 % TODO: make line-numbering optional
 
@@ -51,6 +52,8 @@
 \newcommand*\jasmintype[1]{\textcolor[rgb]{0.06, 0.2, 0.65}{#1}}
 \newcommand*\jasminstorageclass[1]{\textcolor[rgb]{0.33, 0.5, 0.18}{#1}}
 \newcommand*\jasmincomment[1]{\textcolor[rgb]{0.43, 0.5, 0.5}{#1}}
+\newcommand*\jasminprimitive[1]{\textcolor[rgb]{0.65, 0.2, 0.06}{#1}}
+\newcommand*\jasminannotation[1]{\textcolor[rgb]{0.06, 0.65, 0.2}{#1}}
 
 \newcommand*\jasminshl{<\kern-.2em<}
 \newcommand*\jasminshr{>\kern-.2em>}
