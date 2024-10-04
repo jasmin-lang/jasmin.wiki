@@ -33,7 +33,7 @@ it must be syntactically cast into an integer:
     reg u64 r i;
     stack u64[4] a;
     …
-    r = a[(int)i];
+    r = a[i];
 
 ### Explicit scaling
 
@@ -63,9 +63,9 @@ In the following snippet, the first array access is rejected (“invalid scale�
     reg u64 i;
     reg u128 x;
     …
-    x = b[(int)i]; // rejected: invalid scale
+    x = b[i]; // rejected: invalid scale
     i <<= 4;
-    x = b.[(int)i];
+    x = b.[i];
 
 ### Type punning
 
@@ -81,8 +81,8 @@ For instance, the expression `a[u128 0]` represents an access to the first eleme
 The type written after the left bracket tells the type of the elements of the array for this access.
 It is also the type of the value being read or written through said access.
 
-This facility may be used with run-time indices (`a[u16 (int)i]`)
-and with explicit scaling (`a.[u128 (int)i]`).
+This facility may be used with run-time indices (`a[u16 i]`)
+and with explicit scaling (`a.[u128 i]`).
 
 ## Intuition about `reg ptr` and `stack ptr`
 
