@@ -41,6 +41,29 @@ For instance:
 
     param int cROUNDS = 2;
 
+## Types Aliases 
+
+Jasmin compiler latest development version (still unreleased) introduced a new syntax feature for type definition. A type alias can be defined at top level of a program or a namespace. The aim of this feature is to improve genericity of Jasmin code. The types aliases are resolved like params, during parsing.
+
+To define a type alias, we introduced the `type` keyword, which is followed by a name, and the a type. For example : 
+```
+type reg_size = u64;
+``` 
+Defined types can then be used in programs in place of the compiler types. 
+``` 
+reg reg_size a; //declaring variable a with type reg_size
+reg reg_size[10] b; //declaring an array with elements of type reg_size
+```
+
+We can note that the feature doesn't allow definitions like : 
+``` 
+type x = reg u64;
+```
+
+We can consider that the storage type (`reg`, `stack`, `inline` ...) is similar to the declaration keyword `let` in other languages (for instance Rust). Storage type is thus not a type, and should not be aliased.
+
+
+
 ## Global variables
 
 A global variable is a named valued. Unlike parameters, said value is not available at compile-time
