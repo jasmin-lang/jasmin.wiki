@@ -57,3 +57,12 @@
 
 \newcommand*\jasminshl{<\kern-.2em<}
 \newcommand*\jasminshr{>\kern-.2em>}
+
+% Remove hyperlinks because the counter is reset.
+\@ifpackageloaded{cleveref}{
+  \crefname{jasmin@lineno}{line}{Line}
+  \crefformat{jasmin@lineno}{line #1}
+  \Crefformat{jasmin@lineno}{Line #1}
+  \crefrangeformat{jasmin@lineno}{lines #1 to #2}
+  \Crefrangeformat{jasmin@lineno}{Lines #1 to #2}
+}{}
