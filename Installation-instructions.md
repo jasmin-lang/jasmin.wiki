@@ -2,6 +2,36 @@ TL;DR: Run `nix-env -iA nixpkgs.jasmin-compiler` ([more info about the nix packa
 
 ***
 
+## Debian packages
+
+Debian packages for the Jasmin toolbox and its dependencies are made available on the Formosa Crypto repository. In order to install these packages, you first need to configure `apt` to use this repository.
+
+ 1. Download and add the signing key
+
+    Run as **root** the following command:
+
+        wget -qO- https://formosa-crypto.org/formosa-archive-keyring.pgp | gpg --dearmor > /etc/apt/trusted.gpg.d/formosa-crypto.gpg
+
+ 2. Add the package repository to your APT sources.list
+
+    Run as **root** the following command:
+
+        echo 'deb [signed-by=/etc/apt/trusted.gpg.d/formosa-crypto.gpg] https://repo.formosa-crypto.org/debian bookworm main' > /etc/apt/sources.list.d/formosa-crypto.list
+
+ 3. Get the latest information about the repository contents
+
+    Run as **root** the following command:
+
+        apt update
+
+ 4. Install the Jasmin package
+
+    Run as **root** the following command:
+
+        apt install jasmin-compiler
+
+***
+
 The Jasmin compiler is written in [Coq](https://coq.inria.fr) and [OCaml](https://ocaml.org/).
 It is built in two steps: OCaml code is first extracted from the Coq code
 then compiled together with the hand-written OCaml code.
