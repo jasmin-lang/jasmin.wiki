@@ -48,7 +48,7 @@ for instance the current version of the `main` branch:
 
 The exact set of dependencies can be found in the `default.nix` file at the root of the git repository.
 
-  - [Coq](https://coq.inria.fr/) at version 8.19
+  - [Coq](https://coq.inria.fr/) at version 8.20
   - The [Mathematical Components](https://math-comp.github.io/) library, at version 2.2 (only the following sub-libraries are required: ssreflect, fingroup, algebra)
   - The [mathcomp-word](https://github.com/jasmin-lang/coqword) library, at version 3.2
 
